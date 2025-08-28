@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no"
+    />
+    <title>星星碎片 | p5.js</title>
+
+    <!-- 中文字体：Noto Sans SC（跨平台稳定显示中文） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root { color-scheme: dark; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #0b1020;
+        /* 指定中文优先的字体族（浏览器会从左到右择优使用） */
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+          "Heiti SC", "SimHei", system-ui, -apple-system, Segoe UI, Arial,
+          sans-serif;
+        /* 禁止默认手势滚动，利于触控游戏 */
+        touch-action: none;
+      }
+      canvas { display: block; }
+
+      /* 顶部 HUD */
+      #hud {
+        position: fixed; left: 0; right: 0; top: 0;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 8px 12px; color: #ffd76a;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        user-select: none; pointer-events: none;
+        font-size: clamp(12px, 3.2vw, 18px);
+        font-weight: 600;
+      }
+    </style>
+
+    <!-- p5.js & p5.sound（用于画面与音效“叮/哔”） -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.2/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.2/addons/p5.sound.min.js"></script>
+  </head>
+
+  <body>
+    <!-- 你的 HUD（中文会正确显示） -->
+    <div id="hud">
+      <div id="score">碎片：0</div>
+      <div id="tips">星角：0/5</div>
+    </div>
+
+    <!-- 你的游戏脚本（和本文件放同一文件夹） -->
+    <script src="sketch.js"></script>
+
+    <!-- （可选）如果你希望 p5 的 text() 也强制使用 Noto Sans SC，可解注释下面一段：
+    <script>
+      // 在 p5 加载完成后把画布的字体切到 Noto Sans SC
+      // 注意：也可以把 textFont('Noto Sans SC') 写进你的 sketch.js 的 setup() 里。
+      window.addEventListener('load', () => {
+        if (window.textFont) try { textFont('Noto Sans SC'); } catch(e){}
+      });
+    </script>
+    -->
+  </body>
+</html>
